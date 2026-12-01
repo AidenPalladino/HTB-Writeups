@@ -102,10 +102,10 @@ Flag: <img width="98" height="63" alt="image" src="https://github.com/user-attac
 ## Reasoning / Chain Summary
 
 1. Extracted the provided username and password wordlists before attacking any service
-2. NetExec spray against WinRM, valid login found (john:november), used with Evil-WinRM to reach the flag on the Desktop
-3. Hydra spray against SSH, valid login found (dennis:rockstar), used with the native ssh client, adjusting for a Windows-style shell
-4. Hydra spray against RDP, throttled to avoid overwhelming the service, valid login found (chris:789456123), used with xfreerdp to reach the flag
-5. NetExec spray against SMB, first hit (john:november) had no matching share of his own, so the one custom share's name (CASSIE) was used to retarget the spray at that specific user, yielding cassie:12345678910
+2. NetExec spray against WinRM, valid login found (credentials redacted), used with Evil-WinRM to reach the flag on the Desktop
+3. Hydra spray against SSH, valid login found (credentials redacted), used with the native ssh client, adjusting for a Windows-style shell
+4. Hydra spray against RDP, throttled to avoid overwhelming the service, valid login found (credentials redacted), used with xfreerdp to reach the flag
+5. NetExec spray against SMB, first hit had no matching share of his own, so the one custom share's name (CASSIE) was used to retarget the spray at that specific user, yielding the CASSIE user's credentials (redacted)
 6. Connected with smbclient using the correct domain to retrieve the final flag
 
 Each service required the same core technique, spraying a wordlist pair and then connecting with the matching client, but each had its own quirks: a Windows shell over SSH, an RDP service that needed throttled connection attempts, and an SMB share whose owner did not match the first valid login found.
